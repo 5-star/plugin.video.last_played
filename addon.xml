@@ -1,32 +1,38 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.last_played" name="Last Played" version="6.4.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.last_played" name="Last Played" version="7.0.0" provider-name="Luis Rodrigues">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>video</provides>
 	</extension>
-	<extension point="xbmc.service" library="default.py" />
+	<extension point="xbmc.service" library="service.py"/>
 	<extension point="xbmc.addon.metadata">
+		<reuselanguageinvoker>true</reuselanguageinvoker>
 		<summary lang="en_GB">Last Played</summary>
-		<summary lang="en_US">Last Played</summary>
-		<summary lang="en_AU">Last Played</summary>
-		<summary lang="en_NZ">Last Played</summary>
+		<summary lang="pt_PT">Últimos Vistos</summary>
+		<summary lang="pt_BR">Últimos Vistos</summary>
+		<summary lang="sk_SK">Last Played (naposledy videné)</summary>
 		<summary lang="zh_CN">最后播放</summary>
-		<summary lang="pt_PT">Ultimos Vistos</summary>
-		<summary lang="pt_BR">Ultimos Vistos</summary>
-		<summary lang="sk_sk">Last Played (naposledy videné)</summary>
-		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_US">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_AU">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_NZ">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-	        <description lang="zh_CN">最近播放的电影、剧集和音乐列表，包括来自任何插件的流媒体资源</description>
-		<description lang="pt_PT">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
-		<description lang="pt_BR">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
+		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon. Resume where you stopped with a single click.</description>
+		<description lang="pt_PT">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Retome onde parou com um só clique.</description>
+		<description lang="pt_BR">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Continue de onde parou com um só clique.</description>
 		<description lang="sk_SK">Naposledy prehrávané filmy, seriály a hudba, vrátane streamov z ľubovoľného doplnku</description>
-		<disclaimer lang="en_GB"></disclaimer>
+		<description lang="zh_CN">最近播放的电影、剧集和音乐列表，包括来自任何插件的流媒体资源</description>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</license>
+		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/plugin.video.last_played</source>
+		<news>7.0.0
+- Rewritten for Kodi 20, 21 and 22 (new InfoTag API, new settings format)
+- Resume point, progress and watched status shown on every item
+- Group by type, source or date (fixes grouping by type)
+- Widget friendly paths (filter by type, source and limit)
+- Context menu: go to TV show, play through the original addon, clear history
+- Ignore very short plays, configurable history size
+		</news>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>

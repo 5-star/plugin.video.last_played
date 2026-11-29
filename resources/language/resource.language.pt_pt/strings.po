@@ -1,69 +1,59 @@
+# Kodi Media Center language file
+# Addon Name: Last Played
+# Addon id: plugin.video.last_played
+# Addon Provider: Luis Rodrigues
 msgid ""
 msgstr ""
+"Project-Id-Version: plugin.video.last_played\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgctxt "#30001"
-msgid "Number of lines"
-msgstr "Numero de linhas da lista"
+msgid "Number of items"
+msgstr "Número de itens"
 
 msgctxt "#30002"
-msgid "Library Movies"
-msgstr "Filmes da Biblioteca"
+msgid "Library movies"
+msgstr "Filmes da biblioteca"
 
 msgctxt "#30003"
-msgid "Library Episodes"
-msgstr "Episódios da Biblioteca"
+msgid "Library episodes"
+msgstr "Episódios da biblioteca"
 
 msgctxt "#30004"
-msgid "Library Music Videos"
-msgstr "Videos de Música da Biblioteca"
+msgid "Library music videos"
+msgstr "Vídeos musicais da biblioteca"
 
 msgctxt "#30005"
 msgid "Group by"
 msgstr "Agrupar por"
 
 msgctxt "#30006"
-msgid "Store list in a custom path"
-msgstr "Colocar lista em pasta escolhida"
+msgid "Store the history in a custom folder"
+msgstr "Guardar o histórico numa pasta à escolha"
 
 msgctxt "#30007"
-msgid "List location"
-msgstr "Localização da Lista"
+msgid "History folder"
+msgstr "Pasta do histórico"
 
 msgctxt "#30008"
 msgid "Remove from list"
 msgstr "Remover da lista"
 
-msgctxt "#30009"
-msgid "Single list"
-msgstr "Lista simples"
-
 msgctxt "#30010"
-msgid "Show Date"
-msgstr "Mostrar Data"
+msgid "Show date in the title"
+msgstr "Mostrar data no título"
 
 msgctxt "#30011"
-msgid "Show Time"
-msgstr "Mostrar Hora"
-
-msgctxt "#30012"
-msgid "Keep history at StarMovies"
-msgstr "Manter histórico em StartMovies"
+msgid "Show time in the title"
+msgstr "Mostrar hora no título"
 
 msgctxt "#30013"
-msgid "Enable debug"
-msgstr "Ativar debug"
-
-msgctxt "#30014"
-msgid "Show Addon History List"
-msgstr "Mostrar Lista de Histórico de Addons"
-
-msgctxt "#30015"
-msgid "Delete Addon History List"
-msgstr "Apagar Lista de Histórico de Addons"
-
-msgctxt "#30016"
-msgid "*** There is no Addon History ***"
-msgstr "*** Não existe Histórico de Addons ***"
+msgid "Enable debug logging"
+msgstr "Ativar registo de depuração"
 
 msgctxt "#30017"
 msgid "Source"
@@ -75,19 +65,7 @@ msgstr "Tipo"
 
 msgctxt "#30019"
 msgid "Music"
-msgstr "Musica"
-
-msgctxt "#30020"
-msgid "StarMovies user"
-msgstr "StarMovies - utilizador"
-
-msgctxt "#30021"
-msgid "StarMovies password"
-msgstr "StarMovies - palavra passe"
-
-msgctxt "#30022"
-msgid "Library Videos"
-msgstr "Video da Biblioteca"
+msgstr "Música"
 
 msgctxt "#30023"
 msgid "Movies"
@@ -99,40 +77,180 @@ msgstr "TV"
 
 msgctxt "#30025"
 msgid "Videos"
-msgstr "Videos"
+msgstr "Vídeos"
 
 msgctxt "#30026"
-msgid "Number of lines on top from all sources and types"
-msgstr "Numero de linhas no topo de todas as fontes e tipos"
+msgid "Recent items above the groups"
+msgstr "Itens recentes acima dos grupos"
 
 msgctxt "#30027"
 msgid "General"
 msgstr "Geral"
-
-msgctxt "#30028"
-msgid "StarMovies"
-msgstr "StarMovies"
 
 msgctxt "#30029"
 msgid "Advanced"
 msgstr "Avançado"
 
 msgctxt "#30030"
-msgid "New install. Start watching and it will display here."
-msgstr "Nova instalação. Os próximos filems vistos surgirão aqui."
+msgid "Nothing here yet. Start watching and it will show up here."
+msgstr "Ainda não há nada. Comece a ver e aparecerá aqui."
 
 msgctxt "#30031"
 msgid "Play with "
-msgstr "Tocar com "
+msgstr "Reproduzir com "
 
 msgctxt "#30032"
-msgid "Blacklist"
-msgstr "Addons excluidos"
+msgid "Excluded addons"
+msgstr "Addons excluídos"
 
 msgctxt "#30033"
-msgid "Folders excluidos"
-msgstr ""
+msgid "Excluded folders"
+msgstr "Pastas excluídas"
 
 msgctxt "#30034"
-msgid "Videos excluidos"
-msgstr ""
+msgid "Excluded titles"
+msgstr "Títulos excluídos"
+
+msgctxt "#30040"
+msgid "Display"
+msgstr "Apresentação"
+
+msgctxt "#30042"
+msgid "How the history is organised on the main screen. Single list shows everything together, the other options create one folder per type, source or date."
+msgstr "Como o histórico é organizado no ecrã principal. Lista simples mostra tudo junto, as outras opções criam uma pasta por tipo, fonte ou data."
+
+msgctxt "#30043"
+msgid "Nothing (single list)"
+msgstr "Nada (lista simples)"
+
+msgctxt "#30044"
+msgid "Date"
+msgstr "Data"
+
+msgctxt "#30045"
+msgid "Playback"
+msgstr "Reprodução"
+
+msgctxt "#30046"
+msgid "Play items from addons using"
+msgstr "Reproduzir itens de addons através de"
+
+msgctxt "#30047"
+msgid "The saved stream link"
+msgstr "Ligação de stream guardada"
+
+msgctxt "#30048"
+msgid "The original addon"
+msgstr "O addon original"
+
+msgctxt "#30049"
+msgid "Recording"
+msgstr "Registo"
+
+msgctxt "#30050"
+msgid "Clear history"
+msgstr "Limpar histórico"
+
+msgctxt "#30051"
+msgid "Remove everything from the play history?[CR]This cannot be undone."
+msgstr "Apagar todo o histórico de reprodução?[CR]Esta ação não pode ser desfeita."
+
+msgctxt "#30052"
+msgid "History cleared"
+msgstr "Histórico limpo"
+
+msgctxt "#30053"
+msgid "Maximum items kept in the history"
+msgstr "Máximo de itens guardados no histórico"
+
+msgctxt "#30054"
+msgid "Ignore plays shorter than (seconds)"
+msgstr "Ignorar reproduções com menos de (segundos)"
+
+msgctxt "#30055"
+msgid "Exclusions"
+msgstr "Exclusões"
+
+msgctxt "#30056"
+msgid "Play saved stream link"
+msgstr "Reproduzir ligação guardada"
+
+msgctxt "#30057"
+msgid "Go to TV show"
+msgstr "Ir para a série"
+
+msgctxt "#30058"
+msgid "Last Played settings"
+msgstr "Definições do Últimos Vistos"
+
+msgctxt "#30059"
+msgid "Today"
+msgstr "Hoje"
+
+msgctxt "#30060"
+msgid "Yesterday"
+msgstr "Ontem"
+
+msgctxt "#30061"
+msgid "Last 7 days"
+msgstr "Últimos 7 dias"
+
+msgctxt "#30062"
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+msgctxt "#30063"
+msgid "Older"
+msgstr "Mais antigos"
+
+msgctxt "#30064"
+msgid "Episodes"
+msgstr "Episódios"
+
+msgctxt "#30065"
+msgid "Music videos"
+msgstr "Vídeos musicais"
+
+msgctxt "#30066"
+msgid "Other sources"
+msgstr "Outras fontes"
+
+msgctxt "#30067"
+msgid "Last played:"
+msgstr "Visto:"
+
+msgctxt "#30068"
+msgid "Source:"
+msgstr "Fonte:"
+
+msgctxt "#30069"
+msgid "Progress:"
+msgstr "Progresso:"
+
+msgctxt "#30070"
+msgid "Finished"
+msgstr "Terminado"
+
+msgctxt "#30071"
+msgid "When grouping, how many of the most recent items are also shown on the main screen, above the folders."
+msgstr "Ao agrupar, quantos dos itens mais recentes aparecem também no ecrã principal, acima das pastas."
+
+msgctxt "#30073"
+msgid "The saved stream link starts immediately but may expire after some time. The original addon is asked again for the stream, which is slower but always up to date. The other option is always available in the context menu."
+msgstr "A ligação guardada começa de imediato mas pode expirar com o tempo. O addon original volta a obter o stream, o que é mais lento mas está sempre atualizado. A outra opção fica sempre disponível no menu de contexto."
+
+msgctxt "#30074"
+msgid "Items stopped before this many seconds are not added to the history (avoids accidental clicks). Use 0 to record everything."
+msgstr "Itens parados antes destes segundos não entram no histórico (evita cliques acidentais). Use 0 para registar tudo."
+
+msgctxt "#30075"
+msgid "Point several Kodi devices to the same shared folder to share the history between them."
+msgstr "Aponte vários dispositivos Kodi para a mesma pasta partilhada para partilharem o histórico."
+
+msgctxt "#30079"
+msgid "Comma separated words. Items whose addon or path contains any of them are not recorded."
+msgstr "Palavras separadas por vírgulas. Itens cujo addon ou caminho contenha alguma delas não são registados."
+
+msgctxt "#30080"
+msgid "Comma separated words. Items whose title contains any of them are not recorded."
+msgstr "Palavras separadas por vírgulas. Itens cujo título contenha alguma delas não são registados."

@@ -1,3 +1,5 @@
+[B]7.0.0[/B] - Full rewrite for Kodi 20/21/22: InfoTag API, new settings, progress/resume, group by date, widget paths, context menu, fixes grouping by type
+[B]6.4.0[/B] - Chinese translation
 [B]6.1.0[/B] - Kodi 20
 [B]6.0.3[/B] - Fix error clearing history
 [B]6.0.0[/B] - Kodi 19

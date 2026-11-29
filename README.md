@@ -1,56 +1,81 @@
 plugin.video.last_played
-------------------------
-Lists what was played most recently, allowing to resume watching directly from the addon.
+========================
+Lists what was played most recently and lets you resume it with a single click,
+whether it came from the library or from any streaming addon.
 
-Before if you wanted to finish viewing something you stopped, you had to remember it and then search, or go through a number of menus to get back to where you were.
-Now just open this addon and it will display a list with the last things you watched. Click and it will resume playing directly from the addon.
+Requires **Kodi 20 (Nexus) or newer** — tested on Kodi 21 (Omega). For Kodi 19 use version 6.x.
 
 Usage
 -----
-When you start playing anything in KODI it will be added to the list of last played.
+Everything you play in Kodi is added to the list automatically by a small background service.
+Open the addon (or use it as a home screen widget) and select an item to continue watching.
 
-To remove from the played list something you watched:
-Open the list of last played, select the line to remove, and choose "Remove from list" form the context menu. 
+Each item shows when it was played, where it came from and how far you got
+(skins show the progress bar / watched mark). Library items keep Kodi's own resume and watched status.
 
-Settings:
----------
-Number of lines: How many lines to display on screen<br />
-Single List: Shows everything on a single list, no matter what or where is was played<br />
-Group by Type: Display on separate groups Movies, Shows, Videos, etc<br />
-Group by Source: Display separate groups for each addon used to play<br />
-Number of lines on top: If grouping is active, display before the groups some of the last played movies or shows<br />
-Show Date: Display for each item the date when it was played<br />
-Show Time: Display time of play<br />
-Play History at Star Movies: The play history can be viewed privately on the www.starmovies.org site<br />
-Custom Path: Location of non-library play history. Point all devices to the same location to synch non-library history<br />
-Enable Debug: Display an extra menu option allowing to clear the full list, and logs information to help solve eventual errors<br />
+Context menu on an item:
+- **Remove from list**
+- **Play with &lt;addon&gt;** / **Play saved stream link** – the alternative playback method
+- **Go to TV show** – for library episodes
+- **Clear history** (asks for confirmation)
+- **Last Played settings**
+
+Settings
+--------
+**General**
+- *Group by* – Nothing (single list), Type, Source or Date
+- *Number of items* – how many items each list shows
+- *Recent items above the groups* – when grouping, also show the latest items on the main screen
+- *Show date / time in the title*
+- *Play items from addons using* – the saved stream link (instant, but links from some addons expire)
+  or the original addon (asks the addon for a fresh stream)
+
+**Recording**
+- Which types are recorded: movies, TV, other videos, music
+- *Ignore plays shorter than* – avoids accidental clicks filling the list (default 15 s)
+- *Maximum items kept in the history* (default 100)
+- Exclusions by addon, folder/path words and title words
+
+**Advanced**
+- *Custom folder* – point several Kodi devices to the same shared folder to share the history
+- *Debug logging* and *Clear history*
+
+Widgets / skin paths
+--------------------
+| Path | Shows |
+|------|-------|
+| `plugin://plugin.video.last_played/` | Main screen, as configured |
+| `plugin://plugin.video.last_played/?action=list` | Single list, ignoring grouping |
+| `plugin://plugin.video.last_played/?action=list&type=movie` | Movies only |
+| `plugin://plugin.video.last_played/?action=list&type=episode&limit=20` | Last 20 episodes |
+| `plugin://plugin.video.last_played/?action=list&type=movie,episode` | Movies and episodes |
+| `plugin://plugin.video.last_played/?action=list&source=plugin.video.youtube` | Items from one addon |
+| `plugin://plugin.video.last_played/?action=list&group=date&value=today` | Played today |
+
+Types: `movie`, `episode`, `musicvideo`, `song`, `video`.
+Sources: an addon id, `library.movie`, `library.episode`, `library.musicvideo` or `player`.
 
 Installation
 ------------
-- Download the 5 star repo from https://www.starmovies.org/5star.zip<br />
-- Open Kodi<br />
-- Go to `System -> Settings -> Add-ons<br />
-- Select Install from zip file` -> Select the downloaded zip file<br />
-- Then select -> Install from repository -> Last played addon and Install<br />
-- Enjoy :)<br />
- 
+- Download the 5 star repo from https://www.starmovies.org/5star.zip
+- In Kodi go to *Settings → Add-ons → Install from zip file* and select the downloaded file
+- Then *Install from repository → 5 star → Video add-ons → Last Played*
+
+The history is stored in `lastPlayed.json` (addon profile folder or your custom folder).
+The format is backwards compatible: upgrading keeps your existing history.
+
 Release history
 ---------------
-6.2.0 - Set user agent
+7.0.0 - Full rewrite for Kodi 20/21/22: new InfoTag API and settings format, progress and resume,
+        group by date, widget paths, better context menu, short-play filter, history size,
+        fixes grouping by type, StarMovies integration moved to the Star Movies addon<br />
+6.4.0 - Chinese translation<br />
+6.2.0 - Set user agent<br />
 6.0.3 - Fix error clearing history<br />
-6.0.1 - Fixes<br />
 6.0.0 - Kodi 19<br />
-1.3.1 - Fixes<br />
 1.3.0 - Setting to allow music<br />
 1.2.2 - Update for Kodi 18<br />
-1.1.8 - Wildcard Blacklist<br />
 1.1.8 - Blacklist and new site<br />
-1.0.9 - Skin handling<br />
 1.0.8 - New replay method and some minor improvements<br />
-1.0.7 - New list format and add 5star-movies<br />
-1.0.6 - Configuration options<br />
-1.0.5 - Add debug options<br />
-1.0.4 - New options: Split by addon and display date and time<br /> 
-1.0.3 - Improve metadata info. Aloow item removal. Make it kodi repo compliant<br />
-1.0.2 - Set media type on list items<br />
+1.0.4 - New options: Split by addon and display date and time<br />
 1.0.1 - Initial Release<br />
