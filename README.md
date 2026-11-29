@@ -57,9 +57,18 @@ Sources: an addon id, `library.movie`, `library.episode`, `library.musicvideo` o
 
 Installation
 ------------
-- Download the 5 star repo from https://www.starmovies.org/5star.zip
-- In Kodi go to *Settings → Add-ons → Install from zip file* and select the downloaded file
-- Then *Install from repository → 5 star → Video add-ons → Last Played*
+1. Download [5star.zip](https://www.starmovies.org/5star.zip) (the 5 Star repository)
+2. Kodi: *Settings → Add-ons → Install from zip file* and pick the downloaded file
+   (enable *Unknown sources* first if Kodi asks)
+3. *Install from repository → 5Star Kodi addons → Last Played*
+
+> **Kodi 20, 21 or 22 and no new version appears?** Repository 6.4.0 and older is no longer accepted by
+> these Kodi versions, so nothing updates. Install `5star.zip` again once, over the old one (settings are kept).
+> [Step by step (EN/PT)](https://github.com/5-star/repository.5star#no-new-versions-appear--não-aparecem-versões-novas)
+>
+> **Kodi 20, 21 ou 22 e não aparece a versão nova?** O repositório 6.4.0 ou anterior já não é aceite por
+> estas versões do Kodi, por isso nada atualiza. Instale o `5star.zip` outra vez, por cima do antigo (as definições mantêm-se).
+> [Passo a passo (EN/PT)](https://github.com/5-star/repository.5star#no-new-versions-appear--não-aparecem-versões-novas)
 
 The history is stored in `lastPlayed.json` (addon profile folder or your custom folder).
 The format is backwards compatible: upgrading keeps your existing history.
