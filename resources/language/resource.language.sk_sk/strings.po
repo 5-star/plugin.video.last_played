@@ -45,25 +45,9 @@ msgctxt "#30011"
 msgid "Show Time"
 msgstr "Zobraziť čas"
 
-msgctxt "#30012"
-msgid "Keep history at StarMovies"
-msgstr "Ponechať históriu pri StarMovies"
-
 msgctxt "#30013"
 msgid "Enable debug"
 msgstr "Povoliť ladenie"
-
-msgctxt "#30014"
-msgid "Show Addon History List"
-msgstr "Zobraziť zoznam histórie doplnku"
-
-msgctxt "#30015"
-msgid "Delete Addon History List"
-msgstr "Odstrániť zoznam histórie doplnku"
-
-msgctxt "#30016"
-msgid "*** There is no Addon History ***"
-msgstr "*** Neexistuje žiadna história doplnku ***"
 
 msgctxt "#30017"
 msgid "Source"
@@ -76,18 +60,6 @@ msgstr "Typ"
 msgctxt "#30019"
 msgid "Music"
 msgstr "Hudba"
-
-msgctxt "#30020"
-msgid "StarMovies user"
-msgstr "Používateľ StarMovies"
-
-msgctxt "#30021"
-msgid "StarMovies password"
-msgstr "Heslo StarMovies"
-
-msgctxt "#30022"
-msgid "Library Videos"
-msgstr "Knižnica Videí"
 
 msgctxt "#30023"
 msgid "Movies"
@@ -108,10 +80,6 @@ msgstr "Počet zobrazených riadkov pred skupinami (všetky médiá a typy)"
 msgctxt "#30027"
 msgid "General"
 msgstr "Všeobecné"
-
-msgctxt "#30028"
-msgid "StarMovies"
-msgstr "StarMovies"
 
 msgctxt "#30029"
 msgid "Advanced"

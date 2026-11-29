@@ -55,25 +55,9 @@ msgctxt "#30011"
 msgid "Show Time"
 msgstr "显示时间"
 
-msgctxt "#30012"
-msgid "Keep history at StarMovies"
-msgstr "在 StarMovies 保留历史记录"
-
 msgctxt "#30013"
 msgid "Enable debug"
 msgstr "启用调试"
-
-msgctxt "#30014"
-msgid "Show Addon History List"
-msgstr "显示插件历史列表"
-
-msgctxt "#30015"
-msgid "Delete Addon History List"
-msgstr "删除插件历史列表"
-
-msgctxt "#30016"
-msgid "*** There is no Addon History ***"
-msgstr "*** 没有插件历史记录 ***"
 
 msgctxt "#30017"
 msgid "Source"
@@ -86,18 +70,6 @@ msgstr "类型"
 msgctxt "#30019"
 msgid "Music"
 msgstr "音乐"
-
-msgctxt "#30020"
-msgid "StarMovies user"
-msgstr "StarMovies 用户"
-
-msgctxt "#30021"
-msgid "StarMovies password"
-msgstr "StarMovies 密码"
-
-msgctxt "#30022"
-msgid "Library Videos"
-msgstr "媒体库视频"
 
 msgctxt "#30023"
 msgid "Movies"
@@ -118,10 +90,6 @@ msgstr "所有来源和类型的顶部行数"
 msgctxt "#30027"
 msgid "General"
 msgstr "通用"
-
-msgctxt "#30028"
-msgid "StarMovies"
-msgstr "StarMovies（星光影院）"
 
 msgctxt "#30029"
 msgid "Advanced"
