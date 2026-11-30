@@ -1,18 +1,26 @@
 # -*- coding: utf-8 -*-
-"""Background service: follows playback and records it in the history."""
+"""Background service: follows playback and records it in the history, and also what is
+marked as watched by hand in the library (context menu) without being played."""
+import json
 import threading
 import time
 from urllib.parse import urlparse
 
 import xbmc
 
-from .common import (ADDON_ID, FINISHED_RATIO, get_addon, is_library, jsonrpc,
+from .common import (ADDON_ID, FINISHED_RATIO, entry_time, get_addon, is_library, jsonrpc,
                      load_history, log, same_item, save_history, setting_bool, setting_int,
                      setting_list, to_int, unwrap_image)
 
 VIDEO_PROPERTIES = ['title', 'year', 'art', 'thumbnail', 'fanart', 'showtitle', 'season',
                     'episode', 'tvshowid', 'file', 'plot', 'runtime', 'artist']
 AUDIO_PROPERTIES = ['title', 'album', 'artist', 'art', 'thumbnail', 'fanart', 'file', 'duration']
+MARKED = {'movie': ('VideoLibrary.GetMovieDetails', 'movieid', 'moviedetails'),
+          'episode': ('VideoLibrary.GetEpisodeDetails', 'episodeid', 'episodedetails')}
+MARKED_PROPERTIES = {'movie': ['title', 'year', 'art', 'file', 'plot', 'runtime'],
+                     'episode': ['title', 'art', 'showtitle', 'season', 'episode', 'tvshowid', 'file', 'plot', 'runtime']}
+MARKED_DEDUPE_SECONDS = 120  # playing to the end also changes the playcount: recorded once
+MARKED_BULK = 3  # more marked at once (a whole season or show) is not "a title you watched": ignored
 
 
 def _plugin_id(path):
@@ -75,6 +83,37 @@ class PlaybackTracker(xbmc.Player):
 
     def flush(self):
         self._end(ended=False)
+
+    # -- marked as watched without playing ----------------------------------
+    def record_marked(self, media_type, dbid):
+        """A library movie / episode marked as watched by hand: it goes to the history as watched."""
+        method, key, result = MARKED[media_type]
+        item = (jsonrpc(method, {key: dbid, 'properties': MARKED_PROPERTIES[media_type]}) or {}).get(result) or {}
+        if not item:
+            return
+        season, episode = to_int(item.get('season'), -1), to_int(item.get('episode'), -1)
+        art = {k: v for k, v in (item.get('art') or {}).items() if v}
+        if item.get('thumbnail') and 'thumb' not in art:
+            art['thumb'] = item['thumbnail']
+        if item.get('fanart') and 'fanart' not in art:
+            art['fanart'] = item['fanart']
+        runtime = float(item.get('runtime') or 0)
+        info = {
+            'type': media_type, 'id': dbid, 'title': item.get('title') or item.get('label') or '',
+            'year': to_int(item.get('year')) or '', 'artist': '', 'album': '',
+            'show': item.get('showtitle') or '',
+            'season': season if season >= 0 and episode > 0 else '', 'episode': episode if episode > 0 else '',
+            'tvshowid': to_int(item.get('tvshowid'), -1), 'plot': item.get('plot') or '', 'art': art,
+            'file': (item.get('file') or '').strip(), 'video': '', 'source': 'library', 'folder': '',
+            'position': runtime, 'duration': runtime,
+        }
+        # already recorded a moment ago by the playback itself: nothing to add
+        entries = load_history()
+        if entries and same_item(info, entries[0]):
+            played = entry_time(entries[0])
+            if played is not None and abs(time.time() - time.mktime(played)) < MARKED_DEDUPE_SECONDS:
+                return
+        self._store(info, ended=True)
 
     # -- internals ----------------------------------------------------------
     def _end(self, ended):
@@ -236,9 +275,51 @@ class PlaybackTracker(xbmc.Player):
         log('Recorded: %s' % entry)
 
 
+class LibraryMonitor(xbmc.Monitor):
+    """Hears the library: a movie or episode marked as watched by hand is added to the history."""
+
+    def __init__(self, tracker):
+        super(LibraryMonitor, self).__init__()
+        self._tracker = tracker
+        self._lock = threading.Lock()
+        self._pending = []
+        self._timer = None
+
+    def onNotification(self, sender, method, data):
+        if method != 'VideoLibrary.OnUpdate':
+            return
+        try:
+            payload = json.loads(data)
+            item = payload.get('item') or {}
+            media_type, dbid = item.get('type'), to_int(item.get('id'), -1)
+            if media_type not in MARKED or dbid < 0 or to_int(payload.get('playcount')) <= 0:
+                return  # not "marked as watched" (resume points, unwatched...)
+        except (ValueError, TypeError, AttributeError):
+            return
+        with self._lock:
+            if (media_type, dbid) not in self._pending:
+                self._pending.append((media_type, dbid))
+            if self._timer is None:  # wait a moment: a whole season arrives as many notifications
+                self._timer = threading.Timer(1.5, self._flush)
+                self._timer.daemon = True
+                self._timer.start()
+
+    def _flush(self):
+        with self._lock:
+            batch, self._pending, self._timer = self._pending, [], None
+        if len(batch) > MARKED_BULK:
+            log('%d titles marked at once, not added to the history' % len(batch))
+            return
+        for media_type, dbid in batch:
+            try:
+                self._tracker.record_marked(media_type, dbid)
+            except Exception as exc:  # never let the service die
+                log('Could not record a title marked as watched: %s' % exc, xbmc.LOGWARNING)
+
+
 def run():
-    monitor = xbmc.Monitor()
     tracker = PlaybackTracker()
+    monitor = LibraryMonitor(tracker)
     log('Service started', xbmc.LOGINFO)
     while not monitor.abortRequested():
         tracker.update_position()
