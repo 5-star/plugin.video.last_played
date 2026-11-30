@@ -77,7 +77,8 @@ Release history
 ---------------
 7.0.0 - Full rewrite for Kodi 20/21/22: new InfoTag API and settings format, progress and resume,
         group by date, widget paths, better context menu, short-play filter, history size,
-        fixes grouping by type, StarMovies integration moved to the Star Movies addon<br />
+        fixes grouping by type, StarMovies integration moved to the Star Movies addon, movies and episodes
+        marked as watched by hand in the library are added to the history<br />
 6.4.0 - Chinese translation<br />
 6.2.0 - Set user agent<br />
 6.0.3 - Fix error clearing history<br />

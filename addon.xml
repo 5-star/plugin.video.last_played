@@ -29,6 +29,7 @@
 - Widget friendly paths (filter by type, source and limit)
 - Context menu: go to TV show, play through the original addon, clear history
 - Ignore very short plays, configurable history size
+- Movies and episodes marked as watched by hand in the library are added to the history
 		</news>
 		<assets>
 			<icon>icon.png</icon>
