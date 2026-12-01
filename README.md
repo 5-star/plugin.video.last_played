@@ -62,6 +62,14 @@ Installation
    (enable *Unknown sources* first if Kodi asks)
 3. *Install from repository → 5Star Kodi addons → Last Played*
 
+> **Do not install from GitHub's "Code → Download ZIP" or "Source code (zip)".** GitHub generates those files
+> and the folder inside is named like `plugin.video.last_played-master` instead of `plugin.video.last_played`, so Kodi cannot install it. Use `5star.zip`
+> above, or the zip in the [Releases](https://github.com/5-star/plugin.video.last_played/releases/latest).
+
+> **Não instale a partir de "Code → Download ZIP" nem de "Source code (zip)" do GitHub.** Esses ficheiros são gerados
+> pelo GitHub e a pasta lá dentro chama-se, por exemplo, `plugin.video.last_played-master` em vez de `plugin.video.last_played`, por isso o Kodi não
+> consegue instalar. Use o `5star.zip` acima, ou o zip em [Releases](https://github.com/5-star/plugin.video.last_played/releases/latest).
+
 > **Kodi 20, 21 or 22 and no new version appears?** Repository 6.4.0 and older is no longer accepted by
 > these Kodi versions, so nothing updates. Install `5star.zip` again once, over the old one (settings are kept).
 > [Step by step (EN/PT)](https://github.com/5-star/repository.5star#no-new-versions-appear--não-aparecem-versões-novas)
