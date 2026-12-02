@@ -36,7 +36,9 @@ LIBRARY_GROUPS = {
 }
 DATE_GROUPS = [('today', 30059), ('yesterday', 30060), ('week', 30061),
                ('month', 30062), ('older', 30063)]
-CONTENT = {'movie': 'movies', 'episode': 'episodes', 'musicvideo': 'musicvideos', 'song': 'songs'}
+# Movies, episodes and music videos are all listed as generic 'videos': Kodi keeps the "unwatched only" filter
+# per content type, so declaring 'episodes' or 'movies' would share it with the library views.
+CONTENT = {'song': 'songs'}
 
 
 def build_url(**query):
