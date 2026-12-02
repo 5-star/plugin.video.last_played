@@ -112,7 +112,9 @@ def load_history(path=None):
     if not raw.strip():
         return []
     try:
-        data = json.loads(raw.decode('utf-8', 'replace'))
+        # A BOM (added by Windows tools) and bytes after the end of the list (NULs left by a copy that
+        # overwrote a longer file) must not make a good history look damaged and empty.
+        data, _ = json.JSONDecoder().raw_decode(raw.decode('utf-8-sig', 'replace').lstrip())
     except ValueError as exc:
         # Keep a copy so a damaged file is never silently lost
         log('History file is damaged (%s), a copy was saved as .bak' % exc, xbmc.LOGWARNING)
