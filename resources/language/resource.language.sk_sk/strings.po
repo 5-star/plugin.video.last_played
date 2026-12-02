@@ -66,8 +66,8 @@ msgid "Movies"
 msgstr "Filmy"
 
 msgctxt "#30024"
-msgid "TV"
-msgstr "TV"
+msgid "TV Shows"
+msgstr "TV Shows"
 
 msgctxt "#30025"
 msgid "Videos"
@@ -104,3 +104,19 @@ msgstr "Zakázať priečinok"
 msgctxt "#30034"
 msgid "Blacklist Video"
 msgstr "Zakázať video"
+
+msgctxt "#30081"
+msgid "IPTV"
+msgstr "IPTV"
+
+msgctxt "#30082"
+msgid "Records the channels you watch in myIPTV. Off by default."
+msgstr "Records the channels you watch in myIPTV. Off by default."
+
+msgctxt "#30083"
+msgid "Limits"
+msgstr "Limits"
+
+msgctxt "#30084"
+msgid "Limits and exclusions"
+msgstr "Limits and exclusions"

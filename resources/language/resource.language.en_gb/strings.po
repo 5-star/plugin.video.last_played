@@ -72,7 +72,7 @@ msgid "Movies"
 msgstr ""
 
 msgctxt "#30024"
-msgid "TV"
+msgid "TV Shows"
 msgstr ""
 
 msgctxt "#30025"
@@ -253,4 +253,20 @@ msgstr ""
 
 msgctxt "#30080"
 msgid "Comma separated words. Items whose title contains any of them are not recorded."
+msgstr ""
+
+msgctxt "#30081"
+msgid "IPTV"
+msgstr ""
+
+msgctxt "#30082"
+msgid "Records the channels you watch in myIPTV. Off by default."
+msgstr ""
+
+msgctxt "#30083"
+msgid "Limits"
+msgstr ""
+
+msgctxt "#30084"
+msgid "Limits and exclusions"
 msgstr ""

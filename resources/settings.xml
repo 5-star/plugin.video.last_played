@@ -96,6 +96,17 @@
 					<default>false</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="live_tv" type="boolean" label="30081" help="30082">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+		</category>
+
+		<!-- Limits and exclusions -->
+		<category id="limits_exclusions" label="30084" help="">
+			<group id="limits" label="30083">
 				<setting id="min_seconds" type="integer" label="30054" help="30074">
 					<level>0</level>
 					<default>15</default>

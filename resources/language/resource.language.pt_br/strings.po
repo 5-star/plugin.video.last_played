@@ -72,8 +72,8 @@ msgid "Movies"
 msgstr "Filmes"
 
 msgctxt "#30024"
-msgid "TV"
-msgstr "TV"
+msgid "TV Shows"
+msgstr "TV Shows"
 
 msgctxt "#30025"
 msgid "Videos"
@@ -254,3 +254,19 @@ msgstr "Palavras separadas por vírgulas. Itens cujo addon ou caminho contenha a
 msgctxt "#30080"
 msgid "Comma separated words. Items whose title contains any of them are not recorded."
 msgstr "Palavras separadas por vírgulas. Itens cujo título contenha alguma delas não são registrados."
+
+msgctxt "#30081"
+msgid "IPTV"
+msgstr "IPTV"
+
+msgctxt "#30082"
+msgid "Records the channels you watch in myIPTV. Off by default."
+msgstr "Registrar também os canais assistidos no myIPTV"
+
+msgctxt "#30083"
+msgid "Limits"
+msgstr "Limites"
+
+msgctxt "#30084"
+msgid "Limits and exclusions"
+msgstr "Limites e exclusões"
