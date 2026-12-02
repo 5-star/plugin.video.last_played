@@ -83,6 +83,8 @@ The format is backwards compatible: upgrading keeps your existing history.
 
 Release history
 ---------------
+7.0.1 - The list is declared as generic videos (not movies/episodes): Kodi's "unwatched only" filter is kept
+        per content type, so it is no longer shared with the TV shows and movies views<br />
 7.0.0 - Full rewrite for Kodi 20/21/22: new InfoTag API and settings format, progress and resume,
         group by date, widget paths, better context menu, short-play filter, history size,
         fixes grouping by type, StarMovies integration moved to the Star Movies addon, movies and episodes
