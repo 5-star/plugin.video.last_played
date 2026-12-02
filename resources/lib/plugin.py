@@ -28,6 +28,7 @@ TYPE_GROUPS = {  # key: (label id, icon)
     'musicvideo': (30065, 'musicvideo.png'),
     'song': (30019, 'songs.png'),
     'video': (30025, 'videos.png'),
+    'live': (30081, 'videos.png'),
 }
 LIBRARY_GROUPS = {
     'movie': (30002, 'movie.png'),

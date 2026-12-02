@@ -76,8 +76,8 @@ msgid "Movies"
 msgstr "电影"
 
 msgctxt "#30024"
-msgid "TV"
-msgstr "电视"
+msgid "TV Shows"
+msgstr "TV Shows"
 
 msgctxt "#30025"
 msgid "Videos"
@@ -114,3 +114,19 @@ msgstr "文件夹黑名单"
 msgctxt "#30034"
 msgid "Blacklist Video"
 msgstr "视频黑名单"
+
+msgctxt "#30081"
+msgid "IPTV"
+msgstr "IPTV"
+
+msgctxt "#30082"
+msgid "Records the channels you watch in myIPTV. Off by default."
+msgstr "Records the channels you watch in myIPTV. Off by default."
+
+msgctxt "#30083"
+msgid "Limits"
+msgstr "Limits"
+
+msgctxt "#30084"
+msgid "Limits and exclusions"
+msgstr "Limits and exclusions"

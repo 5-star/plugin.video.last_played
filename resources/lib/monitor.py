@@ -19,6 +19,7 @@ MARKED = {'movie': ('VideoLibrary.GetMovieDetails', 'movieid', 'moviedetails'),
           'episode': ('VideoLibrary.GetEpisodeDetails', 'episodeid', 'episodedetails')}
 MARKED_PROPERTIES = {'movie': ['title', 'year', 'art', 'file', 'plot', 'runtime'],
                      'episode': ['title', 'art', 'showtitle', 'season', 'episode', 'tvshowid', 'file', 'plot', 'runtime']}
+LIVE_SOURCE = 'plugin.video.myiptv'  # live TV is only recorded for this addon
 MARKED_DEDUPE_SECONDS = 120  # playing to the end also changes the playcount: recorded once
 MARKED_BULK = 3  # more marked at once (a whole season or show) is not "a title you watched": ignored
 
@@ -136,6 +137,8 @@ class PlaybackTracker(xbmc.Player):
         media_type = item.get('type') or 'unknown'
         if media_type == 'unknown':
             media_type = 'song' if audio else 'video'
+        if media_type == 'channel':
+            media_type = 'live'
 
         try:
             playing = self.getPlayingFile()
@@ -147,6 +150,10 @@ class PlaybackTracker(xbmc.Player):
                                         xbmc.getInfoLabel('Container.FolderPath'),
                                         xbmc.getInfoLabel('ListItem.FolderPath'),
                                         xbmc.getInfoLabel('ListItem.Path'))
+
+        if (media_type == 'video' and not audio and source.lower() == LIVE_SOURCE
+                and not item.get('runtime') and not xbmc.getInfoLabel('Player.Duration').strip(' 0:')):
+            media_type = 'live'  # a myIPTV stream with no length: a live channel
 
         art = {k: v for k, v in (item.get('art') or {}).items() if v}
         if item.get('thumbnail') and 'thumb' not in art:
@@ -183,9 +190,13 @@ class PlaybackTracker(xbmc.Player):
     @staticmethod
     def _allowed(addon, info):
         media_type = info['type']
-        setting = {'movie': 'movies', 'episode': 'tv', 'song': 'music'}.get(media_type, 'videos')
-        if not setting_bool(addon, setting, media_type in ('movie', 'episode')):
-            return False
+        if media_type == 'live':  # only what is watched in myIPTV, and only when the user turned it on
+            if not setting_bool(addon, 'live_tv', False) or (info['source'] or '').lower() != LIVE_SOURCE:
+                return False
+        else:
+            setting = {'movie': 'movies', 'episode': 'tv', 'song': 'music'}.get(media_type, 'videos')
+            if not setting_bool(addon, setting, media_type in ('movie', 'episode')):
+                return False
         if info['source'] and info['source'].lower() in setting_list(addon, 'blackadddon'):
             return False
         paths = ('%s %s %s' % (info['folder'], info['file'], info['source'])).lower()
@@ -205,6 +216,10 @@ class PlaybackTracker(xbmc.Player):
         position, duration = info['position'], info['duration']
         if ended and duration:
             position = duration
+        live = info['type'] == 'live'
+        if live:  # a channel has no end: no resume point, no progress
+            ended = False
+            duration = 0
         finished = ended or (duration > 0 and position >= duration * FINISHED_RATIO)
         if not finished and position < setting_int(addon, 'min_seconds', 0):
             log('Not recorded, played only %ds: %s' % (position, info['title']))
@@ -232,6 +247,8 @@ class PlaybackTracker(xbmc.Player):
             log('Not recorded (excluded by the settings): %s' % info['title'])
             return
 
+        if live:
+            position = 0
         art = info['art']
         new = {
             'source': source,
