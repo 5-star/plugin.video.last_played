@@ -32,14 +32,6 @@ TYPE_GROUPS = {  # key: (label id, icon)
     'video': (30025, 'videos.png'),
     'live': (30081, 'videos.png'),
 }
-# A small coloured symbol in front of each title tells the kinds apart (characters every Kodi font has)
-TYPE_MARKS = {
-    'movie': ('♦', 'FFFFB300'),     # diamond, amber
-    'episode': ('■', 'FF4FC3F7'),   # square, light blue
-    'song': ('♪', 'FF81C784'),      # note, green
-    'video': ('►', 'FFBA68C8'),     # play, purple
-    'live': ('●', 'FFEF5350'),      # dot, red
-}
 LIBRARY_GROUPS = {
     'movie': (30002, 'movie.png'),
     'episode': (30003, 'episode.png'),
@@ -252,8 +244,7 @@ class Plugin(object):
             prefix.append(self.format_time(played, self.time_format))
         if prefix:
             label = '[COLOR FF8F8F8F]%s[/COLOR]  %s' % (' '.join(prefix), label)
-        symbol, colour = TYPE_MARKS.get(type_key(entry), TYPE_MARKS['video'])
-        return title, '[COLOR %s]%s[/COLOR] %s' % (colour, symbol, label)
+        return title, label
 
     def target(self, entry):
         path, video = entry.get('file', '').strip(), entry.get('video', '').strip()
@@ -366,7 +357,6 @@ class Plugin(object):
                 menu.insert(1, (self.lang(30085), 'PlayMedia("%s")' % self.umbrella_url(entry)))
         elif entry.get('type') == 'episode':
             menu.append((self.lang(30057), 'RunPlugin(%s)' % build_url(action='show', episodeid=entry['id'])))
-        menu.append((self.lang(30050), 'RunPlugin(%s)' % build_url(action='clear')))
         menu.append((self.lang(30058), 'Addon.OpenSettings(%s)' % ADDON_ID))
         return [('LastPlayed: %s' % label, action) for label, action in menu]
 
