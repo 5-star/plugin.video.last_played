@@ -120,3 +120,7 @@ msgstr "Limits"
 msgctxt "#30084"
 msgid "Limits and exclusions"
 msgstr "Limits and exclusions"
+
+msgctxt "#30085"
+msgid "Play in Umbrella"
+msgstr "Play in Umbrella"
