@@ -180,7 +180,7 @@ msgid "Go to TV show"
 msgstr ""
 
 msgctxt "#30058"
-msgid "Last Played settings"
+msgid "Settings"
 msgstr ""
 
 msgctxt "#30059"

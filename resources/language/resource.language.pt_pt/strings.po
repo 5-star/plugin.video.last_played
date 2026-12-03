@@ -181,7 +181,7 @@ msgstr "Ir para a série"
 
 msgctxt "#30058"
 msgid "Last Played settings"
-msgstr "Definições do Últimos Vistos"
+msgstr "Definições"
 
 msgctxt "#30059"
 msgid "Today"
