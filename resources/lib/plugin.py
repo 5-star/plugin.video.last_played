@@ -7,6 +7,7 @@ Paths that can be used by skins / widgets:
     plugin://plugin.video.last_played/?action=list&type=episode&limit=20
     plugin://plugin.video.last_played/?action=list&source=plugin.video.youtube
 """
+import json
 import os
 import sys
 import time
@@ -21,6 +22,7 @@ import xbmcvfs
 from .common import (ADDON_ID, days_ago, entry_key, entry_time, get_addon, is_library, jsonrpc,
                      load_history, progress, save_history, setting_bool, setting_int, to_int)
 
+UMBRELLA = 'plugin.video.umbrella'
 LAYOUTS = {1: 'type', 2: 'source', 3: 'date'}
 TYPE_GROUPS = {  # key: (label id, icon)
     'movie': (30023, 'movie.png'),
@@ -29,6 +31,14 @@ TYPE_GROUPS = {  # key: (label id, icon)
     'song': (30019, 'songs.png'),
     'video': (30025, 'videos.png'),
     'live': (30081, 'videos.png'),
+}
+# A small coloured symbol in front of each title tells the kinds apart (characters every Kodi font has)
+TYPE_MARKS = {
+    'movie': ('♦', 'FFFFB300'),     # diamond, amber
+    'episode': ('■', 'FF4FC3F7'),   # square, light blue
+    'song': ('♪', 'FF81C784'),      # note, green
+    'video': ('►', 'FFBA68C8'),     # play, purple
+    'live': ('●', 'FFEF5350'),      # dot, red
 }
 LIBRARY_GROUPS = {
     'movie': (30002, 'movie.png'),
@@ -242,7 +252,8 @@ class Plugin(object):
             prefix.append(self.format_time(played, self.time_format))
         if prefix:
             label = '[COLOR FF8F8F8F]%s[/COLOR]  %s' % (' '.join(prefix), label)
-        return title, label
+        symbol, colour = TYPE_MARKS.get(type_key(entry), TYPE_MARKS['video'])
+        return title, '[COLOR %s]%s[/COLOR] %s' % (colour, symbol, label)
 
     def target(self, entry):
         path, video = entry.get('file', '').strip(), entry.get('video', '').strip()
@@ -328,6 +339,17 @@ class Plugin(object):
             art.setdefault('fanart', art['tvshow.fanart'])
         return art
 
+    @staticmethod
+    def umbrella_url(entry):
+        """The url Umbrella plays a movie with (the one TMDb Helper uses): by title and year, there is no id here."""
+        title, year = entry['title'], str(entry.get('year') or '')
+        meta = {'mediatype': 'movie', 'title': title}
+        query = {'action': 'play_Item', 'title': title}
+        if year:
+            query['year'] = meta['year'] = year
+        query['meta'] = json.dumps(meta)
+        return 'plugin://%s/?%s' % (UMBRELLA, urlencode(query))
+
     def context_menu(self, entry):
         key = entry_key(entry)
         menu = [(self.lang(30008), 'RunPlugin(%s)' % build_url(action='remove', key=key))]
@@ -339,11 +361,14 @@ class Plugin(object):
                 menu.append((self.lang(30031) + name, 'PlayMedia("%s")' % path))
             elif video and target != video:
                 menu.append((self.lang(30056), 'PlayMedia("%s")' % video))
+            live = entry.get('type') == 'live' or (entry.get('source') or '').lower() == 'plugin.video.myiptv'
+            if entry.get('type') in ('movie', 'video') and not live and entry.get('title') and                     xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % UMBRELLA):
+                menu.insert(1, (self.lang(30085), 'PlayMedia("%s")' % self.umbrella_url(entry)))
         elif entry.get('type') == 'episode':
             menu.append((self.lang(30057), 'RunPlugin(%s)' % build_url(action='show', episodeid=entry['id'])))
         menu.append((self.lang(30050), 'RunPlugin(%s)' % build_url(action='clear')))
         menu.append((self.lang(30058), 'Addon.OpenSettings(%s)' % ADDON_ID))
-        return menu
+        return [('LastPlayed: %s' % label, action) for label, action in menu]
 
     # -- actions ------------------------------------------------------------
     def do_remove(self):

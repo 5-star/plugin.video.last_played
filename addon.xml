@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.last_played" name="Last Played" version="7.1.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.last_played" name="Last Played" version="7.1.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -22,7 +22,11 @@
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/plugin.video.last_played</source>
-		<news>7.1.0
+		<news>7.1.2
+- Context menu: "Play in Umbrella" for movies and videos that are not in the library (only when Umbrella is enabled; never for IPTV); every option starts with "LastPlayed:"
+- A small coloured symbol in front of each title tells movies, episodes, music, videos and IPTV apart
+
+7.1.0
 - New option IPTV (off by default): records the channels watched in myIPTV
 - Settings: "TV" renamed to "TV Shows", new section "Limits and exclusions"
 
