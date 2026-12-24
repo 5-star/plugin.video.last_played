@@ -1,63 +1,59 @@
+# Kodi Media Center language file
+# Addon Name: Last Played
+# Addon id: plugin.video.last_played
+# Addon Provider: Luis Rodrigues
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: zh\n"
+"Project-Id-Version: plugin.video.last_played\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.5\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgctxt "#30001"
-msgid "Number of lines"
-msgstr "行数"
+msgid "Number of items"
+msgstr "条目数量"
 
 msgctxt "#30002"
-msgid "Library Movies"
+msgid "Library movies"
 msgstr "媒体库电影"
 
 msgctxt "#30003"
-msgid "Library Episodes"
+msgid "Library episodes"
 msgstr "媒体库剧集"
 
 msgctxt "#30004"
-msgid "Library Music Videos"
+msgid "Library music videos"
 msgstr "媒体库音乐视频"
 
 msgctxt "#30005"
 msgid "Group by"
-msgstr "按以下方式分组"
+msgstr "分组方式"
 
 msgctxt "#30006"
-msgid "Store list in a custom path"
-msgstr "将列表存储在自定义路径"
+msgid "Store the history in a custom folder"
+msgstr "将播放历史存储在自定义文件夹"
 
 msgctxt "#30007"
-msgid "List location"
-msgstr "列表位置"
+msgid "History folder"
+msgstr "历史记录文件夹"
 
 msgctxt "#30008"
 msgid "Remove from list"
 msgstr "从列表中移除"
 
-msgctxt "#30009"
-msgid "Single list"
-msgstr "单个列表"
-
 msgctxt "#30010"
-msgid "Show Date"
-msgstr "显示日期"
+msgid "Show date in the title"
+msgstr "在标题中显示日期"
 
 msgctxt "#30011"
-msgid "Show Time"
-msgstr "显示时间"
+msgid "Show time in the title"
+msgstr "在标题中显示时间"
 
 msgctxt "#30013"
-msgid "Enable debug"
-msgstr "启用调试"
+msgid "Enable debug logging"
+msgstr "启用调试日志"
 
 msgctxt "#30017"
 msgid "Source"
@@ -77,43 +73,187 @@ msgstr "电影"
 
 msgctxt "#30024"
 msgid "TV Shows"
-msgstr "TV Shows"
+msgstr "电视节目"
 
 msgctxt "#30025"
 msgid "Videos"
 msgstr "视频"
 
 msgctxt "#30026"
-msgid "Number of lines on top from all sources and types"
-msgstr "所有来源和类型的顶部行数"
+msgid "Recent items above the groups"
+msgstr "在分组上方显示最近条目"
 
 msgctxt "#30027"
 msgid "General"
-msgstr "通用"
+msgstr "常规"
 
 msgctxt "#30029"
 msgid "Advanced"
 msgstr "高级"
 
 msgctxt "#30030"
-msgid "New install. Start watching and it will display here."
-msgstr "新安装。开始观看后，内容将显示在此处。"
+msgid "Nothing here yet. Start watching and it will show up here."
+msgstr "这里还没有内容。开始观看后，就会显示在这里。"
 
 msgctxt "#30031"
 msgid "Play with "
 msgstr "使用以下方式播放 "
 
 msgctxt "#30032"
-msgid "Blacklist Addon"
-msgstr "插件黑名单"
+msgid "Excluded addons"
+msgstr "排除的插件"
 
 msgctxt "#30033"
-msgid "Blacklist Folder"
-msgstr "文件夹黑名单"
+msgid "Excluded folders"
+msgstr "排除的文件夹"
 
 msgctxt "#30034"
-msgid "Blacklist Video"
-msgstr "视频黑名单"
+msgid "Excluded titles"
+msgstr "排除的标题"
+
+msgctxt "#30040"
+msgid "Display"
+msgstr "显示"
+
+msgctxt "#30042"
+msgid "How the history is organised on the main screen. Single list shows everything together, the other options create one folder per type, source or date."
+msgstr "播放历史在主屏幕上的组织方式。选择「不分组（单个列表）」时将所有内容一起显示，其他选项则按类型、来源或日期分别创建文件夹。"
+
+msgctxt "#30043"
+msgid "Nothing (single list)"
+msgstr "不分组（单个列表）"
+
+msgctxt "#30044"
+msgid "Date"
+msgstr "日期"
+
+msgctxt "#30045"
+msgid "Playback"
+msgstr "播放"
+
+msgctxt "#30046"
+msgid "Play items from addons using"
+msgstr "播放来自插件的内容时使用"
+
+msgctxt "#30047"
+msgid "The saved stream link"
+msgstr "已保存的流媒体链接"
+
+msgctxt "#30048"
+msgid "The original addon"
+msgstr "原始插件"
+
+msgctxt "#30049"
+msgid "Recording"
+msgstr "记录"
+
+msgctxt "#30050"
+msgid "Clear history"
+msgstr "清除历史记录"
+
+msgctxt "#30051"
+msgid "Remove everything from the play history?[CR]This cannot be undone."
+msgstr "要清除所有播放历史记录吗？[CR]此操作无法撤销。"
+
+msgctxt "#30052"
+msgid "History cleared"
+msgstr "历史记录已清除"
+
+msgctxt "#30053"
+msgid "Maximum items kept in the history"
+msgstr "历史记录中保留的最大条目数"
+
+msgctxt "#30054"
+msgid "Ignore plays shorter than (seconds)"
+msgstr "忽略短于以下时长的播放（秒）"
+
+msgctxt "#30055"
+msgid "Exclusions"
+msgstr "排除项"
+
+msgctxt "#30056"
+msgid "Play saved stream link"
+msgstr "播放已保存的流媒体链接"
+
+msgctxt "#30057"
+msgid "Go to TV show"
+msgstr "转到电视节目"
+
+msgctxt "#30058"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "#30059"
+msgid "Today"
+msgstr "今天"
+
+msgctxt "#30060"
+msgid "Yesterday"
+msgstr "昨天"
+
+msgctxt "#30061"
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
+msgctxt "#30062"
+msgid "Last 30 days"
+msgstr "最近 30 天"
+
+msgctxt "#30063"
+msgid "Older"
+msgstr "更早"
+
+msgctxt "#30064"
+msgid "Episodes"
+msgstr "剧集"
+
+msgctxt "#30065"
+msgid "Music videos"
+msgstr "音乐视频"
+
+msgctxt "#30066"
+msgid "Other sources"
+msgstr "其他来源"
+
+msgctxt "#30067"
+msgid "Last played:"
+msgstr "上次播放："
+
+msgctxt "#30068"
+msgid "Source:"
+msgstr "来源："
+
+msgctxt "#30069"
+msgid "Progress:"
+msgstr "进度："
+
+msgctxt "#30070"
+msgid "Finished"
+msgstr "已看完"
+
+msgctxt "#30071"
+msgid "When grouping, how many of the most recent items are also shown on the main screen, above the folders."
+msgstr "启用分组时，在主屏幕的文件夹上方同时显示多少个最近条目。"
+
+msgctxt "#30073"
+msgid "The saved stream link starts immediately but may expire after some time. The original addon is asked again for the stream, which is slower but always up to date. The other option is always available in the context menu."
+msgstr "已保存的流媒体链接可立即开始播放，但一段时间后可能失效。通过原始插件重新获取流速度较慢，但始终是最新的。另一种方式始终可在右键菜单中使用。"
+
+msgctxt "#30074"
+msgid "Items stopped before this many seconds are not added to the history (avoids accidental clicks). Use 0 to record everything."
+msgstr "播放时长不足此秒数即停止的内容不会加入历史记录（避免误点）。设为 0 则记录所有内容。"
+
+msgctxt "#30075"
+msgid "Point several Kodi devices to the same shared folder to share the history between them."
+msgstr "将多台 Kodi 设备指向同一个共享文件夹，即可在它们之间共享播放历史。"
+
+msgctxt "#30079"
+msgid "Comma separated words. Items whose addon or path contains any of them are not recorded."
+msgstr "以逗号分隔的关键词。插件名称或路径中包含任一关键词的内容将不被记录。"
+
+msgctxt "#30080"
+msgid "Comma separated words. Items whose title contains any of them are not recorded."
+msgstr "以逗号分隔的关键词。标题中包含任一关键词的内容将不被记录。"
 
 msgctxt "#30081"
 msgid "IPTV"
@@ -121,16 +261,16 @@ msgstr "IPTV"
 
 msgctxt "#30082"
 msgid "Records the channels you watch in myIPTV. Off by default."
-msgstr "Records the channels you watch in myIPTV. Off by default."
+msgstr "记录您在 myIPTV 中观看的频道。默认关闭。"
 
 msgctxt "#30083"
 msgid "Limits"
-msgstr "Limits"
+msgstr "限制"
 
 msgctxt "#30084"
 msgid "Limits and exclusions"
-msgstr "Limits and exclusions"
+msgstr "限制与排除项"
 
 msgctxt "#30085"
 msgid "Play in Umbrella"
-msgstr "Play in Umbrella"
+msgstr "在 Umbrella 中播放"
