@@ -121,16 +121,16 @@ msgstr "IPTV"
 
 msgctxt "#30082"
 msgid "Records the channels you watch in myIPTV. Off by default."
-msgstr "Records the channels you watch in myIPTV. Off by default."
+msgstr "记录您在 myIPTV 中观看的频道，默认关闭。"
 
 msgctxt "#30083"
 msgid "Limits"
-msgstr "Limits"
+msgstr "限制"
 
 msgctxt "#30084"
 msgid "Limits and exclusions"
-msgstr "Limits and exclusions"
+msgstr "限制与排除项"
 
 msgctxt "#30085"
 msgid "Play in Umbrella"
-msgstr "Play in Umbrella"
+msgstr "在 Umbrella 中播放"
